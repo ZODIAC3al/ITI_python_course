@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}All Books{% endblock title %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="mb-0">All Books</h1>
+  <a href="{% url 'new_book' %}" class="btn btn-success">Add New</a>
+</div>
+<ul class="list-group mb-4">
+  {% for book in object_list %}
+  <li class="list-group-item d-flex justify-content-between align-items-center">
+    <span>{{ book.title }}</span>
+    <div class="btn-group">
+      <a
+        href="{% url 'book_detail' book.id %}"
+        class="btn btn-sm btn-outline-primary"
+        >View</a
+      >
+      <a
+        href="{% url 'update_book' book.id %}"
+        class="btn btn-sm btn-outline-warning"
+        >Edit</a
+      >
+      <a
+        href="{% url 'delete_book' book.id %}"
+        class="btn btn-sm btn-outline-danger"
+        >Delete</a
+      >
+    </div>
+  </li>
+  {% empty %}
+  <li class="list-group-item text-center">
+    No Books yet. <a href="{% url 'new_book' %}">Create one</a>!
+  </li>
+  {% endfor %}
+</ul>
+{% include "pagination.html" %}
+{% endblock body %}

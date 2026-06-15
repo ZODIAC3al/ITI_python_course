@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Index Page{% endblock title %}
+
+{% block body %}
+<div class="text-center">
+  <h1 class="display-4 mb-4">Welcome To The Books App</h1>
+  <p class="lead mb-4">Manage your efficiently with our simple Books app.</p>
+  <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+    <a href="{% url 'new_book' %}" class="btn btn-success btn-lg me-sm-2"
+      >New Book</a
+    >
+    <a href="{% url 'all_books' %}" class="btn btn-primary btn-lg">All Books</a>
+  </div>
+</div>
+{% endblock body %}
