@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Book{% endblock title %}
+
+{% block body %}
+<div class="card">
+  <div class="card-header">
+    <h1 class="mb-0">Edit Book</h1>
+  </div>
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="book_id" value="{{ object.id }}">
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input type="text" name="title" id="title" class="form-control" value="{{ object.title }}" required>
+      </div>
+      <div class="mb-3">
+        <label for="pages" class="form-label">Pages</label>
+        <input type="number" name="pages" id="pages" class="form-control" value="{{ object.pages }}" required>
+      </div>
+      <button type="submit" class="btn btn-warning">Save Changes</button>
+      <a href="{% url 'all_books' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock body %}

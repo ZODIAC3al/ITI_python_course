@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}New Book{% endblock title %}
+
+{% block body %}
+<h1>New Book</h1>
+
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="title" class="form-label">Title</label>
+    <input type="text" name="title" id="title" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label for="pages" class="form-label">Pages</label>
+    <input type="number" name="pages" id="pages" class="form-control" required>
+  </div>
+  <input class="btn btn-success" type="submit" value="Add" />
+</form>
+
+{% endblock body %}
